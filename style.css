@@ -1,0 +1,98 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background-color: #111;
+  color: white;
+  font-family: monospace;
+}
+
+#game-container {
+  position: relative;
+  width: 800px;
+  height: 500px;
+  border: 2px solid #555;
+  overflow: hidden;
+}
+
+#game-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('images/background.jpg') center center no-repeat; 
+  background-size: cover;
+  filter: brightness(3.0) contrast(1.1); 
+  z-index: -1; 
+}
+
+
+#timer {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 3em;
+  color: #ffd700;
+  z-index: 50; 
+  text-shadow: 2px 2px 4px #000;
+}
+
+
+#stamina-container {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 25px;
+  background-color: rgba(0, 0, 0, 0.95);
+  border: 2px solid #ccc;
+  border-radius: 5px;
+  overflow: hidden;
+  z-index: 50; 
+}
+
+#stamina-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, #ff0000, #ff8c00, #4CAF50);
+  transition: width 0.1s linear;
+}
+
+#atlas-world {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: brightness(1.0); 
+  z-index: 10; 
+}
+
+#atlas {
+  width: 250px;
+  height: 350px;
+  transition: filter 0.1s;
+}
+
+
+#message, #game-over-screen {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+
+  background-color: rgba(0,0,0,0.75); 
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  z-index: 100;
+  color: white;
+}
+
+.hidden { display: none !important; }
+.visible { display: flex !important; }
